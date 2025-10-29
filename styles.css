@@ -1,0 +1,79 @@
+/* Custom styles for the portfolio website */
+
+/* Photo title overlay */
+.photo-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overflow-hidden:hover .photo-title {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Fade in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease forwards;
+}
+
+/* Custom scroll behavior */
+html.scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+/* Tap highlight transparent */
+.tap-highlight-transparent {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure proper spacing for fixed header */
+body {
+  padding-top: 80px;
+}
+
+/* Mobile menu styles */
+@media (max-width: 767px) {
+  #menu {
+    overflow: hidden;
+    transition: height 0.5s ease-out;
+  }
+  
+  #menu.h-0 {
+    height: 0;
+  }
+  
+  #menu.h-64 {
+    height: 16rem;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .dark\:bg-black {
+    background-color: #000;
+  }
+  
+  .dark\:text-white {
+    color: #fff;
+  }
+}
